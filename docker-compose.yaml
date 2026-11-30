@@ -1,5 +1,7 @@
 services:
   app-web:
+    image: impulso365-landing:latest
+    pull_policy: never
     build: .
     container_name: impulso365-landing
     ports:
