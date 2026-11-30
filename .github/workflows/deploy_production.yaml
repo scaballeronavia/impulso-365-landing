@@ -9,14 +9,30 @@ on:
 
 jobs:
   deploy:
-    if: github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'main'
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.merged == true && github.event.pull_request.base.ref == 'main')
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Deploy to Remote Server vis SSH
+      - name: Build production image
+        run: |
+          docker build --pull --tag impulso365-landing:latest .
+          docker save impulso365-landing:latest | gzip -1 > impulso365-landing.tar.gz
+
+      - name: Copy image to production server
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SERVER_SSH_KEY }}
+          port: ${{ secrets.SERVER_PORT || 22 }}
+          source: impulso365-landing.tar.gz
+          target: ${{ secrets.SERVER_APP_DIR }}
+          strip_components: 0
+
+      - name: Load image and deploy over SSH
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.SERVER_HOST }}
@@ -27,7 +43,10 @@ jobs:
             set -e
             cd ${{ secrets.SERVER_APP_DIR }}
             git pull origin main
-            docker compose up -d --build --remove-orphans
+            gunzip -c impulso365-landing.tar.gz | docker load
+            docker compose up -d --remove-orphans
+            rm impulso365-landing.tar.gz
+            curl --fail --silent --show-error http://127.0.0.1:8004/ > /dev/null
             docker image prune -f
 
       - name: Notify on success
