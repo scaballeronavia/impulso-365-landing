@@ -4,7 +4,7 @@ Landing empresarial estática disponible en español, inglés y portugués brasi
 
 URL pública: <https://scaballeronavia.github.io/impulso-365-landing/>.
 
-El formulario permanece preparado sin envío hasta configurar receptor y aviso de privacidad. Se publica únicamente la web, sus recursos y los informes QA; los documentos y materiales internos del proyecto permanecen fuera de este repositorio.
+La landing dirige los contactos exclusivamente a WhatsApp; el formulario y Turnstile se retiraron de la versión vigente. Se publica únicamente la web, sus recursos y los informes QA; los documentos y materiales internos del proyecto permanecen fuera de este repositorio.
 
 - [Informe de QA de la landing (12 nov. 2026)](qa/qa-landing-2026-11-12.md)
 - [Informe de QA de presencia y ecosistema](qa/qa-presencia-ecosistema-2026-11-05.md)
@@ -68,7 +68,7 @@ python3 -m http.server 8000
 npx serve -l 8000
 ```
 
-Abre <http://localhost:8000>. Todas las rutas del sitio son relativas y funcionan desde la raíz del repositorio. El formulario de contacto mantiene el envío deshabilitado.
+Abre <http://localhost:8000>. Todas las rutas del sitio son relativas y funcionan desde la raíz del repositorio. El contacto se realiza exclusivamente por WhatsApp; la versión actual no incluye formulario.
 
 ## Producción (Caddy)
 
