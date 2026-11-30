@@ -100,7 +100,10 @@ languageLinks.forEach((link) => link.addEventListener("click", async (event) => 
   if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   const locale = link.dataset.lang;
-  try { await applyLocale(locale); } catch { location.assign(link.href); }
+  try { await applyLocale(locale); } catch {
+    try { localStorage.setItem("impulso365-language", locale); } catch {}
+    location.assign(link.href);
+  }
 }));
 window.addEventListener("popstate", () => {
   const locale = localeFromPath(location.pathname);
